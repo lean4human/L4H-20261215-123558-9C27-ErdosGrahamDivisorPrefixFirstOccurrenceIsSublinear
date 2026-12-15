@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d0d0d2e9c02a7fd74b8121ed7f37ec9a3aa3ff7469a35851ad9f8b3bfc2f0fdb",
-      "source": {
-        "revision": "3d8ef7a239008a223ec97bfa933d22140726fae0",
-        "path": "README.md",
-        "sha256": "f64beacdfbade0a10d1238be1ae472eb3ea6f154a79c9629a7950890ee8d9255",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 9, printed page 93, PDF page 89, paragraph starting “For a given n”, the question about the growth of the least index for all sufficiently large integers.",
-        "prior_credit": "Terence Tao gave the original counting obstruction in 2025. Vjekoslav Kovač drew the density consequence and gave a strengthened written proof in 2026."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge 2$, list its divisors as $1<d_1<\\cdots<d_r=n$, leaving out the divisor $1$. Let $D_n$ consist of the nonempty prefix sums $\\sum_{i=1}^{j}d_i$ for $1\\le j\\le r$. When $N$ belongs to some $D_n$, let $f(N)$ be the least such $n$. Otherwise $f(N)$ is undefined.\n\nIs $f(N)$ defined for all sufficiently large $N$, with $f(N)=o(N)$ as $N\\to\\infty$? Equivalently, for every $\\varepsilon>0$ there is an integer $N_0\\ge 2$ such that each integer $N\\ge N_0$ has a witness $n\\ge 2$ with $N\\in D_n$ and $n\\le\\varepsilon N$.",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆的约数前缀和首次出现问题（所有充分大的整数）",
           "value": "判定每个充分大的整数是否都有约数前缀和表示，且所需的最小整数相对于该整数是次线性的。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "第 9 行允许末端 t=n 并排除 t=1。第 10、14 行计入两个弱不等式的等号边界。N=0、1、4 无表示，有限初始例外可在 N₀ 以下。",
+        "correspondence": {
+          "conclusion": "对于每个正实 ε，Lean 第 13–14 行要求某个 N₀ 使每个 N≥N₀ 都有第 9–10 行的表示，且 n≤εN。这同时给出尾部有定义性和 f(N)/N→0。",
+          "correspondence": "以 t=dⱼ 对应截止到第 j 项的前缀。若 n 是小比例表示见证，则 f(N)≤n。若 f(N) 有定义且满足比例界，则可取 n=f(N) 并选其前缀端点。",
+          "definitions": "固定稿「Original statement」和「中文题面」把 Dₙ 定义为 n 的非单位约数递增表的非空前缀和集合，f(N) 是含 N 的首个 Dₙ 的指标。Lean 第 5–10 行以端点 t 和存在见证展开。",
+          "hypotheses": "固定稿「Definitions and assumptions」与「中文假设」允许阈值 N₀ 随正实数 ε 选择。Lean 第 9、13–14 行规定 n、t、N₀、N 为自然数，n、N₀ 至少为 2。",
+          "reviewer": "site-review-pmmxgxLDG-gZyDUyQP5t0sWfZ2jwPChcqqQaEijli2c",
+          "scope": "本请求审核第 93 页对所有充分大整数的主问。密度一子问用于题号和文献关系核对。Kovač 的书面结果对应当前肯定命题的否证。",
+          "source_statement": "Erdős 与 Graham 1980 年专著第 9 节，刊本第 93 页（PDF 第 89 页）以 “For a given n” 开始的段落，先定约数前缀，再问最小指标 f(N) 是否为 o(N)。"
+        },
+        "dependencies": "直接依据刊本第 93 页、同一冻结稿和 Target.lean 第 5–14 行。`Mathlib` 提供约数有限集、求和、自然数及实数比较。固定上游 E468 `parts.ii` 提供同源陈述的交叉对照。Kovač 定理 1 及其证明只用于判明文献解答。",
+        "domains": "Lean 第 5–14 行使用自然数 n、t、N₀、N，且 ε 和乘积界为实数。稿件的整数 n、N₀ 至少为 2，受审尾部上的 N≥N₀，所以自然数域完整涵盖原问。",
+        "evidence": {
+          "audit_sha256": "0a8ffbec2fc83948eb32d51f19a54ddff0eb201b7bcf8f92adfa28d0356fcd59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f46ce1cdab8a8c7c5587e7687aff4f30ef377724955eb6238ee7009b4a8f175"
+        },
+        "nonvacuity": "n=t=4 表示 N=6，取 ε=2/3 在比例边界处仍为见证。对任一个正 ε，自然数尾部无限，故 N₀ 的存在不会使命题真空成立。",
+        "preparer": "site-publication-3d8ef7a239008a223ec97bfa933d22140726fae0",
+        "reviewer": "site-review-pmmxgxLDG-gZyDUyQP5t0sWfZ2jwPChcqqQaEijli2c",
+        "source_sha256": "f64beacdfbade0a10d1238be1ae472eb3ea6f154a79c9629a7950890ee8d9255",
+        "target_digest": "d0d0d2e9c02a7fd74b8121ed7f37ec9a3aa3ff7469a35851ad9f8b3bfc2f0fdb"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, printed page 93, PDF page 89, paragraph starting “For a given n”, the question about the growth of the least index for all sufficiently large integers.",
+        "path": "README.md",
+        "prior_credit": "Terence Tao gave the original counting obstruction in 2025. Vjekoslav Kovač drew the density consequence and gave a strengthened written proof in 2026.",
+        "revision": "3d8ef7a239008a223ec97bfa933d22140726fae0",
+        "sha256": "f64beacdfbade0a10d1238be1ae472eb3ea6f154a79c9629a7950890ee8d9255"
+      },
+      "state": "ready",
+      "target_digest": "d0d0d2e9c02a7fd74b8121ed7f37ec9a3aa3ff7469a35851ad9f8b3bfc2f0fdb"
     }
   }
 }
