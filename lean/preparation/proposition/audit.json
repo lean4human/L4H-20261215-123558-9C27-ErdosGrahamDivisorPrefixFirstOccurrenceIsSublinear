@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "对素数 p，Lean 第 6、9 行只给端点 t=p 和前缀和 p。对 n=4，端点 2 和 4 给出和 2 和 6。",
+      "clause": "divisors",
+      "conclusion": "按 Lean 第 6 行保留 1<d≤t 的约数，令 t 走遍第 9 行允许的端点，就按递增次序得到原书第 93 页规定的全部前缀。",
+      "definitions": "Lean 第 6、9 行以 n.divisors 给出正约数，过滤器去掉单位因子 1，而 n≥2 时 n 自身是允许选取的最大端点。",
+      "dependencies": "Lean 第 5–9 行使用 Mathlib 的 Nat.divisors 和 Finset 过滤。将过滤后的元素递增排列即可与稿件的 d₁,…,dᵣ 逐项对应。",
+      "hypotheses": "Lean 第 9 行要求 2≤n、t∈n.divisors、1<t。这使 t 确为第 5 行约数表中的一项。",
+      "nonvacuity": "在 Lean 第 9 行的范围里，每个 n 都能取 t=n，因而可构造非空前缀。",
+      "quantifiers": "「Original statement」第 5 行规定对每个整数 n≥2 取其约数表。Lean 第 9 行在存在量词内取自然数 n、t，前者给出一张表，后者选定该表的一个端点。",
+      "scope_and_credit": "刊本第 93 页以 1<d₁ 开始，称 dᵢ 为 n 的约数。下一段另说 proper divisors。这里应把 n 本身计入，并沿用 Erdős 与 Graham 的原始约数约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取最小合法端点，Lean 第 6 行的和只有一项。取 t=n 则求全部非单位约数之和。空前缀无法通过第 9 行。",
+      "clause": "prefix-sums",
+      "conclusion": "取 t=dⱼ 时，第 6 行的有限集合求和恰等于稿件第 33 行的 ∑ᵢ₌₁ʲ dᵢ。每个允许端点给出一种前缀和。",
+      "definitions": "Lean 第 5–6 行把 Dₙ 的一个元素写成 n.divisors 内所有 1<d≤t 的约数之和，第 10 行用相等关系测试该和是不是 N。",
+      "dependencies": "第 6 行的 Finset 求和与稿件有序和一致，因为约数互异，且自然数加法可交换、可结合。",
+      "hypotheses": "依 Lean 第 9 行，t 本身是大于 1 的约数，所以第 6 行求和集合含 t 并含有全部更小的非单位约数。",
+      "nonvacuity": "例如 n=12 时 t=4，Lean 第 6 行精确累加 2、3、4，给出稿件所述的一个 D₁₂ 元素 9。",
+      "quantifiers": "「中文题面」第 33 行令 j 依次取 1 到 r。Lean 第 9 行在约数表上选择 t，因此每个 t 对应唯一的 j。",
+      "scope_and_credit": "这一子句对应刊本第 93 页列出的 d₁、d₁+d₂、d₁+d₂+d₃。后文新出现值的计数是同一对象的另一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 N=6 同时属于 D₄ 和 D₈，因为两张约数表都以 2、4 起始。D₂ 和 D₃ 分别只有 2 和 3，所以稿件第 5 行所得 f(6)=4。Lean 可以用 n=t=4 在 ε=2/3 时构造见证。",
+      "clause": "first-occurrence",
+      "conclusion": "若第 10 行给出 n≤εN，最小性推出 f(N)≤n≤εN。若已有定义的 f(N)≤εN，则可令 n=f(N)，选取给出 N 的端点 t 满足第 9–10 行。",
+      "definitions": "若有表示，令 f(N)=min{n∣N∈Dₙ}。Lean 第 9–10 行用 t 及求和等式表达集合成员，并在此基础上测试所需的比例界。",
+      "dependencies": "最小值的存在来自自然数的良序性，使用它和候选见证的最小性即可双向推导。固定外部 E468 的 `f_mem`、`f_le` 与 `smallWitness_iff_f` 第 75–89 行给出相同论证。",
+      "hypotheses": "应用最小值论证时须有 N∈Dₙ 对某个 n 成立。Lean 第 9–10 行成功给出见证就满足这项前提。",
+      "nonvacuity": "Lean 第 9–10 行可通过 n=t=2、N=2、ε=1 取到一个达到比例界的见证，且此处的 n 已经最小。",
+      "quantifiers": "对给定的 N，稿件第 5 行先在所有可表示它的 n 中取自然数最小值。Lean 第 9 行在同一范围中量化任意候选见证 n。",
+      "scope_and_credit": "刊本第 93 页的 “least value of n for which N occurs” 在固定稿中保留。Lean 第 9–10 行把最小值上界换成等价的存在式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "按第 6、9 行，0、1 无非空前缀。若单项前缀的和为 4，则 4 整除 n 又使 2 先出现。两项以上的和至少为 2+3=5，所以 4 也无表示。",
+      "clause": "unrepresented",
+      "conclusion": "若某个无表示的 N 落在第 14 行要求的尾部内，它使该 N 的见证结论为假。原题所需的尾部有定义性因此保留。",
+      "definitions": "第 9–10 行以合法端点和精确等式定义表示性，因此无表示时每个 ε 对应的 `erdos468SmallWitness` 都为假。",
+      "dependencies": "这项对应只用第 6 行的正约数和、第 9 行的非空端点和第 10 行的等式。由这些条件即可判断某候选是否构成表示。",
+      "hypotheses": "无定义是稿件第 33 行在没有任何 Dₙ 含 N 时适用的情形。Lean 的见证条件先要求精确表示，再要求实数上界。",
+      "nonvacuity": "实际存在无表示值 4，且 N=2 在第 9–10 行可由 n=t=2 表示。稿件中的有定义与无定义两种情形都发生。",
+      "quantifiers": "对每个固定 N，若遍历全部 n≥2 后都找不到合法 t，稿件第 33 行的 f(N) 无定义，Lean 第 9 行的存在量词也没有见证。",
+      "scope_and_credit": "「Original statement」第 5 行和「中文题面」第 33 行明确无表示时的口径。刊本第 93 页以 N occurs 作为最小值的定义条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε=0 与负数落在第 13 行蕴涵的前件之外。正有理数、正无理数和任意小的正实数都在量化内。",
+      "clause": "real-tolerance",
+      "conclusion": "给定正实 ε，稿件所需的尾部有界性等价于第 13–14 行的逐点见证。若采用严格的小 o 不等式，对任意正 ε 使用 ε/2 的弱界即可得严格小于 ε。",
+      "definitions": "以 f(N)/N 趋于零解释稿件第 7 行的小 o。Lean 第 10 行在实数中表达比例界，而第 13–14 行保证尾部的 N 为正。",
+      "dependencies": "第 10、13–14 行使用自然数到实数的强制转换、正实数乘法和除法的保序性。N≥2 使比例界与乘积界等价。",
+      "hypotheses": "第 13 行仅对严格正的实数 ε 要求结论，并规定 N₀≥2。第 14 行由此保证分母 N≥2。",
+      "nonvacuity": "例如 ε=1/2 满足第 13 行的前件，因此命题必需提供相应的 N₀ 及整个尾部，不能由空的 ε 取值范围成立。",
+      "quantifiers": "Lean 第 13 行先全称量化实数 ε，再在条件 0<ε 下要求存在自然数 N₀。顺序与稿件第 7 行一致。",
+      "scope_and_credit": "刊本第 93 页用 f(N)=o(N) 表述渐近问题。稿件第 7、35 行写明其量词，Lean 第 13 行固定 ε 的实数类型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 第 14 行用 N₀≤N，所以边界 N=N₀ 也必须有见证。阈值可以上移，且上移后仍给出非空尾部。",
+      "clause": "dependent-threshold",
+      "conclusion": "任意给定 ε 的充分大条件由其阈值保证。若某等价表述先给出一个更小的阈值，可取与 2 的最大值来满足第 13 行。",
+      "definitions": "第 13–14 行中的 N₀ 是给定 ε 时整个自然数尾部的起点。每个 N 的表示见证在其后的 `erdos468SmallWitness` 中选择。",
+      "dependencies": "「Definitions and assumptions」第 15 行给出相同依赖。第 13–14 行的量词嵌套和自然数顺序已经表达这项依赖。",
+      "hypotheses": "对当前 ε，Lean 第 13 行要求 N₀≥2。选定 N₀ 后，第 14 行对所有 N≥N₀ 使用同一个阈值。",
+      "nonvacuity": "任意有限自然数 N₀ 都有 N=N₀ 及任意更大的自然数满足第 14 行前件，选取阈值无法使结论真空化。",
+      "quantifiers": "「中文假设」第 39 行允许 N₀ 随 ε 选择。Lean 第 13 行把 ∃N₀ 置于 ∀ε 和 0<ε 之后，第 14 行才量化 N。",
+      "scope_and_credit": "这里阐明刊本第 93 页小 o 中的逐 ε 阈值。每个 ε 所用的阈值对同一尾部通用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0、1、4 等有限例外可以位于阈值以下。第 14 行对超过阈值的任何无表示整数或只有大指标的整数都要求给出满足比例界的见证。",
+      "clause": "all-large-n",
+      "conclusion": "使用 ε=1 得到最终处处有定义，再将任意正 ε 的见证上界传给 f(N)，得到 f(N)/N 趋零。反过来，从最终可表示性和趋零取两个阈值的最大值，再取最小表示指标作见证。",
+      "definitions": "`erdos468SmallWitness` 在第 8–10 行同时要求精确表示和实数比例界。第 14 行把这两个结论施加到整个尾部。",
+      "dependencies": "第 12–14 行与固定上游 E468 `erdos_468.parts.ii` 第 115–123 行量词一致。第 5–10 行与其 `mem_D` 和 `SmallWitness` 的精确表示条件对应。",
+      "hypotheses": "第 13–14 行的条件是 ε>0、N₀≥2 和 N≥N₀。可表示性由见证本身推出。",
+      "nonvacuity": "任取固定阈值，在 [1,X] 内它后面的自然数占比趋于 1。因此 Lean 第 14 行真正要求小比例见证覆盖到一个密度为 1 的尾部。",
+      "quantifiers": "在给定 ε 和 N₀ 后，Lean 第 14 行量化每个自然数 N，只以 N₀≤N 限定尾部。稿件第 35 行同样使用全体充分大的 N。",
+      "scope_and_credit": "这是刊本第 93 页紧接最小指标定义的主问。括号中的 almost all N 在上游 `erdos_468.parts.iii` 第 125–133 行另取固定的密度零例外集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第 10 行允许 n=εN。t=n 时可表示完整非单位前缀，t 为最小非单位约数时可表示单项前缀。",
+      "clause": "small-witness",
+      "conclusion": "任一 Lean 见证给出稿件的合法 n。反向取稿件中合法 n 的前缀末项作 t，由第 6 行得到求和等式并保留原比例上界。",
+      "definitions": "第 10 行用 `erdos468PrefixSum n t = N` 判定 N∈Dₙ，并在实数中以 `(n : ℝ) ≤ ε * (N : ℝ)` 写出稿件第 7 行的上界。",
+      "dependencies": "该等价只用第 5–10 行的筛选和求和及实数比较。固定上游 E468 的 `mem_D` 第 65–73 行支持同一前缀表示对应。",
+      "hypotheses": "第 9 行要求 n≥2 及 t 是 n 的大于 1 的约数。第 13–14 行保证使用这一见证时 ε 和 N 为正。",
+      "nonvacuity": "取 n=t=4、N=6、ε=2/3。第 6 行求和为 6，第 10 行比例界取等号，给出边界处的实际见证。",
+      "quantifiers": "对第 14 行给定的 N 和第 13 行给定的 ε，第 9 行分别存在量化表示指标 n 与端点 t，两者可随 N、ε 选择。",
+      "scope_and_credit": "「Original statement」第 7 行与「中文题面」第 35 行均保留 Erdős–Graham 问题的肯定命题。Tao 与 Kovač 的成果回答该命题的否定方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f46ce1cdab8a8c7c5587e7687aff4f30ef377724955eb6238ee7009b4a8f175",
+  "repository": "lean4human/L4H-20261215-123558-9C27-ErdosGrahamDivisorPrefixFirstOccurrenceIsSublinear",
+  "reviewer_operation": "site-review-pmmxgxLDG-gZyDUyQP5t0sWfZ2jwPChcqqQaEijli2c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "刊本第 93 页（PDF 第 89 页）以 “For a given n” 给出严格递增的非单位约数和其逐项前缀。“When does N first occur as a sum?” 紧接着用 “the least value of n for which N occurs” 定义 f(N)，并问 “is it true that f(N) = o(N)? (or perhaps just for almost all N?)”。本稿「Original statement」第 5、7 行与「中文题面」第 33、35 行覆盖主问的全部数学对象与条件。下一段才明确称 proper divisors，故本段的最大约数 n 本身合法。Lean 第 5–10 行用一个大于 1 的实际约数 t 截取非空前缀，且无精确和时存在式为假。自然数良序性把有界见证与有定义的最小值上界双向对应。第 12–14 行先对每个正实 ε 选阈值，再要求整个整数尾部上的见证。用 ε=1 可推出尾部有定义，以 ε/2 可由弱界推出通常的严格小 o 界。固定上游 E468 `parts.ii` 第 115–123 行同样要求这一尾部，`parts.iii` 第 125–133 行对应括号里的密度一子问。\n\nKovač 书面稿第 1 页给出定理 1 与矩估计引理 2，第 1–3 页证明引理，第 3–4 页完成计数证明。设 g 是含单位约数的最小指标函数。对 N≥2，给同一 n 的非单位前缀加上首项 1，得到 N+1 的前缀。反向去掉 1 后至少还剩一项，因为 N+1≥3。因而两者同时有定义，定义处 g(N+1)=f(N)。若 Lean 给出 n≤εN，则 g(N+1)≤n≤ε(N+1)。每个 N≤X 因而注入定理 1 在 X+1 处统计的可表示整数。定理将该数目控制在 C exp(−exp((1/ε)^c))(X+1)。固定足够小的 ε>0，使线性系数小于 1。若目标成立，则每个 N₀≤N≤X 都有见证，所需数目至少是 X−N₀+1，取 X 趋于无穷即矛盾。整个论证只对实际表示定义最小指标。编号管理原对象与保存摘录的 revision 均为 3，其引文角色 `written-proof` 及定理 1 的定位逐项相同。",
+  "source_digest": "f64beacdfbade0a10d1238be1ae472eb3ea6f154a79c9629a7950890ee8d9255",
+  "target_id": "proposition"
+}
